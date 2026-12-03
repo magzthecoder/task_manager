@@ -10,7 +10,7 @@ add_task.addEventListener("submit", async function(event){
     submitButton.disabled = true;
     submitButton.textContent = "Saving....";
     try {
-        const response = await fetch("http://127.0.0.1:8000/task/add/",{
+        const response = await fetch("/task/add/",{
         method:"POST",
         body:form,
         headers:{

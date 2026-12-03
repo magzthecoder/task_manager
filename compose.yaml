@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    ports:
+      - "8001:8000"
+    env_file:
+      - task_manager/.env
+    environment:
+      DB_ENGINE: django.db.backends.postgresql
+      DB_NAME: taskmanager_db
+      DB_USER: taskmanager_user
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: db
+      DB_PORT: 5432
+      ALLOWED_HOSTS: localhost,127.0.0.1
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: taskmanager_db
+      POSTGRES_USER: taskmanager_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - taskmanager-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  taskmanager-postgres-data:

@@ -11,3 +11,4 @@ db.sqlite3
 
 productionfiles/
 .env
+.env.docker

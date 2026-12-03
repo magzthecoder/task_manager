@@ -8,7 +8,7 @@ const message = document.createElement("li");
 async function loadTasks(){
     loader.classList.remove("hidden")
     try {
-        const response = await fetch("http://127.0.0.1:8000/task/",{
+        const response = await fetch("/task/",{
         method:"GET",
         headers:{
             "Accept":"application/json"
@@ -125,7 +125,7 @@ task_list.addEventListener("click", async function(event){
         event.target.textContent = "Updating...";
 
         try {
-            const response = await fetch(`http://127.0.0.1:8000/task/${task_id}/toggle/`,{
+            const response = await fetch(`/task/${task_id}/toggle/`,{
             method:"POST",
             body:params,
             headers:{
