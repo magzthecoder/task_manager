@@ -9,7 +9,9 @@ from django.contrib import messages
 from django.http import JsonResponse
 
 def index(request):
-    return HttpResponse("Hello World")
+    if request.user.is_authenticated:
+        return redirect('task_list')
+    return redirect('login_page')
 
 @login_required
 def task_list(request):
